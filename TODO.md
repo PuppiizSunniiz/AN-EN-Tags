@@ -29,7 +29,7 @@
 ### Yet Another Wave
 - RIIC (Recycle)
 
-### Время, в пути
+### Время, в путь
 - Name
     Talulah
     Тоска - Toska (Fyodor)
@@ -54,7 +54,7 @@
 - Chibi Start (Fixed base to canvas problem ex.char_494_vendla_game#10)
 - SilverAsh the Reignfrost SP DYN fix (long long sword/another canvas relate ?)
     - **Silver_L_Hand_Weapon**
-
+- Outfit collapsable toggle
 - dropdown for AKHR type-in
 - handle Xiaohei cat
 - Token

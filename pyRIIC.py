@@ -30,11 +30,6 @@ def riic_tl_json():
     def riic_tl(desc : str, mode : str) -> str:
         def riic_mode_tl(desc : str, mode : str) -> str:
             desc_sub = desc
-            class_parse = {
-                            "先锋" : "Vanguard",    "近卫"  : "Guard",      "重装" : "Defender",    "狙击" : "Sniper",
-                            "术师" : "Caster",      "医疗"  : "Medic",      "辅助" : "Supporter",   "特种" : "Specialist"
-                        }
-
             match mode:
                 case "control":
                     # Control dorm 1 "Misumi Uika" - Ave Mujica
@@ -63,6 +58,12 @@ def riic_tl_json():
                         match_op_2          = riic_match_tl(desc_match.group(3), "op")
                         match_morale_2      = desc_match.group(4)
                         return f'When this Operator is assigned to the Control Center, all Operators in Dormitories recover <@cc.vup>{match_morale_1}</> Morale per hour (strongest effect of the same type applies); When this Operator is assigned together with <@cc.kw>{match_op_1}</> to the Control Center, <@cc.kw>{match_op_2}</>\'s Morale recovered per hour <@cc.vup>{match_morale_2}</>.'
+                    # control_hire_spd_all
+                    re_control_hire_spd_all = r'^进驻控制中枢时，人力办公室联络速度<@cc\.vup>([\+0-9%]*)<\/>（同种效果取最高）$'
+                    if re.match(re_control_hire_spd_all, desc_sub):
+                        desc_match          = re.match(re_control_hire_spd_all, desc_sub)
+                        match_spd           = desc_match.group(1)
+                        return f'When this Operator is assigned to the Control Center, HR contacting speed <@cc.vup>{match_spd}</> (Only the strongest effect of this type takes place)'
                     # Control hire "Yahata Umiri" - Ave Mujica
                     re_control_hire_spd_bd = r'^进驻控制中枢时，<\$(cc\.[^>]*)><@cc\.rem>[^<]*<\/><\/><@cc\.vup>([\+0-9]*)<\/>；人脉资源的联络速度<@cc\.vup>([\+0-9%]*)<\/>（同种效果取最高）$'
                     if re.match(re_control_hire_spd_bd, desc_sub):
@@ -94,7 +95,7 @@ def riic_tl_json():
                         match_mood          = desc_match.group(5)
                         return f'When this Operator is assigned to the Control Center, clue collection speed <@cc.vup>{match_spd}</> for each <${match_faction_skill1}><@cc.kw>{match_faction_name1}</></> Operator in the Base (excluding Assistants and Activity Room users, caps at <@cc.vup>{match_spd_max}</>, strongest effect of the same type applies); when assigned together with <${match_faction_skill2}><@cc.kw>{match_faction_name2}</></> Operators, self Morale loss per hour <@cc.vdown>{match_mood}</>'
                     # Control meeting "Yūtenji Nyamu" - Ave Mujica
-                    re_control_meeting_spd_bd = r'^进驻控制中枢时，<\$(cc\.[^>]*)><@cc\.rem>[^<]*<\/><\/><@cc\.vup>([\+0-9]*)<\/>；会客室线索搜集速度提升<@cc\.vup>([\+0-9%]*)</>（同种效果取最高）$'
+                    re_control_meeting_spd_bd = r'^进驻控制中枢时，<\$(cc\.[^>]*)><@cc\.rem>[^<]*<\/><\/><@cc\.vup>([\+0-9]*)<\/>；会客室线索搜集速度提升<@cc\.vup>([\+0-9%]*)<\/>（同种效果取最高）$'
                     if re.match(re_control_meeting_spd_bd, desc_sub):
                         desc_match          = re.match(re_control_meeting_spd_bd, desc_sub)
                         match_faction_skill = desc_match.group(1)
@@ -130,7 +131,7 @@ def riic_tl_json():
                         match_op            = riic_match_tl(desc_match.group(1), "op")
                         return f'When this Operator is assigned together with <@cc.kw>{match_op}</> to the Control Center, remove any self Morale reduction effects'
                     # Control meeting "Yūtenji Nyamu" - Ave Mujica
-                    re_control_mp_meet_spd = r'^当与<@cc\.kw>([^<]*)<\/>一起进驻控制中枢时，<@cc\.kw>([^<]*)</>心情每小时消耗<@cc\.vdown>([\+\.0-9]*)<\/>，会客室线索搜集速度额外提升<@cc\.vup>([\+\.0-9%]*)</>（同种效果取最高）$'
+                    re_control_mp_meet_spd = r'^当与<@cc\.kw>([^<]*)<\/>一起进驻控制中枢时，<@cc\.kw>([^<]*)<\/>心情每小时消耗<@cc\.vdown>([\+\.0-9]*)<\/>，会客室线索搜集速度额外提升<@cc\.vup>([\+\.0-9%]*)<\/>（同种效果取最高）$'
                     if re.match(re_control_mp_meet_spd, desc_sub):
                         desc_match          = re.match(re_control_mp_meet_spd, desc_sub)
                         match_op_1          = riic_match_tl(desc_match.group(1), "op")
@@ -159,7 +160,7 @@ def riic_tl_json():
                         match_prod          = desc_match.group(2)
                         return f'When this Operator is assigned together with other <${match_faction_skill}><@cc.kw>{match_faction_name}</></> Operators to the Control Center, all Factories\' productivity <@cc.vup>{match_prod}</> (Only the strongest effect of this type takes place)'
                     # Control trade "Yahata Umiri" - Ave Mujica
-                    re_control_tra_limit_spd2 = r'^进驻控制中枢时，每个进驻在贸易站的<\$(cc\.[^>]*)><@cc\.kw>[^>]*</></>干员，订单获取效率<@cc\.vup>([\+\.0-9%]*)<\/>$'
+                    re_control_tra_limit_spd2 = r'^进驻控制中枢时，每个进驻在贸易站的<\$(cc\.[^>]*)><@cc\.kw>[^>]*<\/><\/>干员，订单获取效率<@cc\.vup>([\+\.0-9%]*)<\/>$'
                     if re.match(re_control_tra_limit_spd2, desc_sub):
                         desc_match          = re.match(re_control_tra_limit_spd2, desc_sub)
                         match_faction_skill = desc_match.group(1)
@@ -167,7 +168,7 @@ def riic_tl_json():
                         match_spd           = desc_match.group(2)
                         return f'When this Operator is assigned to the Control Center, all <${match_faction_skill}><@cc.kw>{match_faction_name}</></> Operators assigned to Trading Posts gain order acquisition efficiency <@cc.vup>{match_spd}</>'
                     # Control trade "SilverAsh the Reignfrost" (control_tra_limit&spd3[000])
-                    re_control_tra_limit_spd3 = r'^进驻控制中枢时，每个存在<@cc\.vup>([0-9]*)<\/>名<\$(cc\.[^>]*)><@cc\.kw>[^>]*</></>干员的贸易站，订单获取效率<@cc\.vup>([\+\.0-9%]*)<\/>$'
+                    re_control_tra_limit_spd3 = r'^进驻控制中枢时，每个存在<@cc\.vup>([0-9]*)<\/>名<\$(cc\.[^>]*)><@cc\.kw>[^>]*<\/><\/>干员的贸易站，订单获取效率<@cc\.vup>([\+\.0-9%]*)<\/>$'
                     if re.match(re_control_tra_limit_spd3, desc_sub):
                         desc_match          = re.match(re_control_tra_limit_spd3, desc_sub)
                         match_every         = desc_match.group(1)
@@ -233,7 +234,7 @@ def riic_tl_json():
                         match_spd_2         = desc_match.group(4)
                         return f'When this Operator is assigned to a Factory, Productivity <@cc.vup>{match_spd_1}</>; for each <${match_term}><@cc.kw>{match_with}</></> Operator in base (excluding Assistants, caps at <@cc.kw>{match_cap}</>), additional Productivity <@cc.vup>{match_spd_2}</>'
                     # Speed together with
-                    re_manu_prod_spd_double = r'^进驻制造站时，当与<@cc\.kw>([^<]*)</>在同一个制造站时，<@cc\.kw>([^<]*)</>类配方的生产力<@cc\.vup>([\+0-9%]*)</>$'
+                    re_manu_prod_spd_double = r'^进驻制造站时，当与<@cc\.kw>([^<]*)<\/>在同一个制造站时，<@cc\.kw>([^<]*)<\/>类配方的生产力<@cc\.vup>([\+0-9%]*)<\/>$'
                     if re.match(re_manu_prod_spd_double, desc_sub):
                         desc_match          = re.match(re_manu_prod_spd_double, desc_sub)
                         match_op            = riic_match_tl(desc_match.group(1), "op")
@@ -241,7 +242,7 @@ def riic_tl_json():
                         match_prod          = desc_match.group(3)
                         return f'When this Operator is assigned to a Factory, <@cc.kw>{match_mat}</> formula productivity <@cc.vup>{match_prod}</> when <@cc.kw>{match_op}</> is assigned to the same Factory'
                     # Speed Morale (manu_prod_spd&limit&cost[101])
-                    re_manu_prod_spd_limit_cost = r'^进驻制造站时，生产力<@cc\.vup>([\+0-9%]*)</>，心情每小时消耗<@cc\.(vdown|vup)>([\-\+\.0-9]*)</>$'
+                    re_manu_prod_spd_limit_cost = r'^进驻制造站时，生产力<@cc\.vup>([\+0-9%]*)<\/>，心情每小时消耗<@cc\.(vdown|vup)>([\-\+\.0-9]*)<\/>$'
                     if re.match(re_manu_prod_spd_limit_cost, desc_sub):
                         desc_match          = re.match(re_manu_prod_spd_limit_cost, desc_sub)
                         match_prod          = desc_match.group(1)
@@ -249,7 +250,7 @@ def riic_tl_json():
                         match_morale        = desc_match.group(3)
                         return f'When this Operator is assigned to a Factory, Productivity <@cc.vup>{match_prod}</> and Morale consumed per hour <@cc.{match_morale_desc}>{match_morale}</>'
                     # Speed & Cap
-                    re_manu_prod_spd_limit_cost_down = r'^进驻制造站时，生产力<@cc\.vup>([\+0-9%]*)</>，仓库容量上限<@cc\.(vdown|vup)>([\-\+0-9]*)</>$'
+                    re_manu_prod_spd_limit_cost_down = r'^进驻制造站时，生产力<@cc\.vup>([\+0-9%]*)<\/>，仓库容量上限<@cc\.(vdown|vup)>([\-\+0-9]*)<\/>$'
                     if re.match(re_manu_prod_spd_limit_cost_down, desc_sub):
                         desc_match          = re.match(re_manu_prod_spd_limit_cost_down, desc_sub)
                         match_prod          = desc_match.group(1)
@@ -277,7 +278,7 @@ def riic_tl_json():
                         match_cap           = desc_match.group(2)
                         return f"When this Operator is assigned to a Factory, current Factory Productivity <@cc.vup>{match_prod}</> for every level of each Training Room level, up to <@cc.vup>{match_cap}</>"
                     # Cap by skill (manu_skill_limit[000])
-                    re_manu_skill_limit = r'^进驻制造站时，当前制造站内每个<\$(cc\.[\.A-Za-z0-9]*)><@cc\.kw>(.+?)</></>技能为自身<@cc\.vup>([\+0-9]*)<\/>的仓库上限容量$'
+                    re_manu_skill_limit = r'^进驻制造站时，当前制造站内每个<\$(cc\.[\.A-Za-z0-9]*)><@cc\.kw>(.+?)<\/><\/>技能为自身<@cc\.vup>([\+0-9]*)<\/>的仓库上限容量$'
                     if re.match(re_manu_skill_limit, desc_sub):
                         desc_match          = re.match(re_manu_skill_limit, desc_sub)
                         match_skill_id      = desc_match.group(1)
@@ -286,7 +287,7 @@ def riic_tl_json():
                         match_cap           = desc_match.group(3)
                         return f'When this Operator is assigned to a Factory, gain <@cc.vup>{match_cap}</> Storage Capacity for each <${match_skill_id}><@cc.kw>{match_skill_name}</></> skill in that Factory'
                     # Speed by Power Plants Robot
-                    re_manu_token_prod_spd = r'^进驻制造站时，每有<@cc\.vup>([0-9]*)<\/>台<\$(cc\.[\.A-Za-z0-9]*)><@cc\.kw>[^<]*<\/><\/>进驻发电站，<@cc\.kw>([^<]*)<\/>类配方的生产力<@cc\.vup>([\+0-9%]*)</>$'
+                    re_manu_token_prod_spd = r'^进驻制造站时，每有<@cc\.vup>([0-9]*)<\/>台<\$(cc\.[\.A-Za-z0-9]*)><@cc\.kw>[^<]*<\/><\/>进驻发电站，<@cc\.kw>([^<]*)<\/>类配方的生产力<@cc\.vup>([\+0-9%]*)<\/>$'
                     if re.match(re_manu_token_prod_spd, desc_sub):
                         desc_match          = re.match(re_manu_token_prod_spd, desc_sub)
                         match_every         = desc_match.group(1)
@@ -343,15 +344,24 @@ def riic_tl_json():
                         match_spd           = desc_match.group(3)
                         return f'When this Operator is assigned to a Trading Post, for every {"" if match_every == "1" else f'{match_every} '}<${match_faction_skill}><@cc.kw>{match_faction_name}</></> Operator in the same Trading Post, order acquisition efficiency <@cc.vup>{match_spd}</>'
                     # Trade share speed
-                    re_trade_ord_spd_share = r'^进驻贸易站时，贸易站内除自身以外每名处于工作状态的干员<@cc\.vup>([\+0-9%]*)</>订单获取效率$'
+                    re_trade_ord_spd_share = r'^进驻贸易站时，贸易站内除自身以外每名处于工作状态的干员<@cc\.vup>([\+0-9%]*)<\/>订单获取效率$'
                     if re.match(re_trade_ord_spd_share, desc_sub):
                         desc_match          = re.match(re_trade_ord_spd_share, desc_sub)
                         match_spd           = desc_match.group(1)
                         return f'When this Operator is assigned to a Trading Post, other Operators working in the Trading Post have <@cc.vup>{match_spd}</> order acquisition efficiency'
+                    # trade_ord_spd&limit_tag[000]
+                    re_trade_ord_spd__limit_tag = r'^进驻贸易站时，订单上限<@cc\.vup>([\+0-9]*)<\/>，且每有一个<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>干员进驻贸易站，订单获取效率<@cc\.vup>([\+0-9%]*)<\/>$'
+                    if re.match(re_trade_ord_spd__limit_tag, desc_sub):
+                        desc_match          = re.match(re_trade_ord_spd__limit_tag, desc_sub)
+                        match_limit         = desc_match.group(1)
+                        match_faction_skill = desc_match.group(2)
+                        match_faction_name  = riic_match_tl(match_faction_skill)
+                        match_eff           = desc_match.group(3)
+                        return f'When this Operator is assigned to a Trading Post, order limit <@cc.vup>{match_limit}</>; for every <${match_faction_skill}><@cc.kw>{match_faction_name}</></> Operator assigned to a Trading Post, order acquisition efficiency <@cc.vup>{match_eff}</>'
                     # (trade_ord_spd&tag[010])
-                    re_trade_ord_spd_tag = r'^进驻贸易站时，订单获取效率<@cc\.vup>([+0-9%]*)<\/>，基建内（不包含副手及活动室）每有一间进驻<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>的设施，订单获取效率额外<@cc\.vup>([+0-9%]*)<\/>（最多<@cc\.kw>([0-9]*)<\/>间）$'
-                    if re.match(re_trade_ord_spd_tag, desc_sub):
-                        desc_match          = re.match(re_trade_ord_spd_tag, desc_sub)
+                    re_trade_ord_spd__tag = r'^进驻贸易站时，订单获取效率<@cc\.vup>([+0-9%]*)<\/>，基建内（不包含副手及活动室）每有一间进驻<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>的设施，订单获取效率额外<@cc\.vup>([+0-9%]*)<\/>（最多<@cc\.kw>([0-9]*)<\/>间）$'
+                    if re.match(re_trade_ord_spd__tag, desc_sub):
+                        desc_match          = re.match(re_trade_ord_spd__tag, desc_sub)
                         match_eff           = desc_match.group(1)
                         match_faction_skill = desc_match.group(2)
                         match_faction_name  = riic_match_tl(match_faction_skill)
@@ -399,7 +409,7 @@ def riic_tl_json():
                         match_mat_2         = riic_match_tl(desc_match.group(3), "item")
                         return f'When this Operator is assigned to the Workshop to process <@cc.kw>{match_mat_1}</>, any byproducts of <@cc.kw>{match_tier}</> quality produced will be <@cc.kw>{match_mat_2}</>'
                     # workshop_proc_probability
-                    re_workshop_proc_probability =r'^进驻加工站加工<@cc\.kw>([^<]*)</>时，副产品的产出概率提升<@cc\.vup>([0-9%]*)<\/>$'
+                    re_workshop_proc_probability =r'^进驻加工站加工<@cc\.kw>([^<]*)<\/>时，副产品的产出概率提升<@cc\.vup>([0-9%]*)<\/>$'
                     if re.match(re_workshop_proc_probability, desc_sub):
                         desc_match          = re.match(re_workshop_proc_probability, desc_sub)
                         match_mat           = riic_match_tl(desc_match.group(1), "item")
@@ -410,7 +420,7 @@ def riic_tl_json():
                     re_train_cost_profession = r'^进驻训练室协助<@cc\.kw>([^<]*)<\/>干员训练专精技能至<@cc\.vup>([1-3])<\/>级时，心情每小时消耗<@cc\.vdown>([\+\-0-9]*)<\/>$'
                     if re.match(re_train_cost_profession, desc_sub):
                         desc_match          = re.match(re_train_cost_profession, desc_sub)
-                        match_class         = class_parse[desc_match.group(1)]
+                        match_class         = riic_match_tl(desc_match.group(1), "class")
                         match_spec          = desc_match.group(2)
                         match_morale        = desc_match.group(3)
                         return f'When this Operator is assigned to be the Trainer in the Training Room, Morale consumed per hour <@cc.vdown>{match_morale}</> when training a <@cc.kw>{match_class}</> Operator\'s skill to Specialization Level <@cc.vup>{match_spec}</>'
@@ -430,7 +440,7 @@ def riic_tl_json():
                         desc_match          = re.match(re_train_spd_branch, desc_sub)
                         match_branch        = riic_match_tl(desc_match.group(1), "branch")
                         match_spd           = desc_match.group(2)
-                        return f'When this Operator is assigned to be the Trainer in the Training Room, if the trainee\'s Job Branch is <@cc.kw>{match_branch}</>, Specialization training speed {match_spd}'
+                        return f'When this Operator is assigned to be the Trainer in the Training Room, if the trainee\'s Job Branch is <@cc.kw>{match_branch}</>, Specialization training speed <@cc.vup>{match_spd}</>'
                     # train_spd_branches // char_4247_oxi
                     re_train_spd_branches = r'进驻训练室协助位时，如果训练位干员分支为<@cc\.kw>([^<]*)<\/>或<@cc\.kw>([^<]*)<\/>，则专精技能训练速度额外<@cc\.vup>([\+0-9%]*)<\/>'
                     if re.match(re_train_spd_branches, desc_sub):
@@ -438,20 +448,30 @@ def riic_tl_json():
                         match_branch_1      = riic_match_tl(desc_match.group(1), "branch")
                         match_branch_2      = riic_match_tl(desc_match.group(2), "branch")
                         match_spd           = desc_match.group(3)
-                        return f'When this Operator is assigned to be the Trainer in the Training Room, if the trainee\'s Job Branch is <@cc.kw>{match_branch_1}</> or <@cc.kw>{match_branch_2}</>, Specialization training speed {match_spd}'
-                    # train_spd_doubleProf3[999]
-                    re_train_spd_doubleProf3_999 = r'^进驻训练室协助位时，<@cc\.kw>([^<]*)<\/>与<@cc\.kw>([^<]*)<\/>干员的专精技能训练速度<@cc\.vup>([\+0-9%]*)<\/>$'
-                    if re.match(re_train_spd_doubleProf3_999, desc_sub):
-                        desc_match          = re.match(re_train_spd_doubleProf3_999, desc_sub)
-                        match_class_1       = class_parse[desc_match.group(1)]
-                        match_class_2       = class_parse[desc_match.group(2)]
+                        return f'When this Operator is assigned to be the Trainer in the Training Room, if the trainee\'s Job Branch is <@cc.kw>{match_branch_1}</> or <@cc.kw>{match_branch_2}</>, Specialization training speed <@cc.vup>{match_spd}</>'
+                    # train_spd_doubleProf3[000]
+                    re_train_spd_doubleProf3_000 = r'^进驻训练室协助位时，<@cc\.kw>([^<]*)<\/>与<@cc\.kw>([^<]*)<\/>干员的专精技能训练速度<@cc\.vup>([\+0-9%]*)<\/>$'
+                    if re.match(re_train_spd_doubleProf3_000, desc_sub):
+                        desc_match          = re.match(re_train_spd_doubleProf3_000, desc_sub)
+                        match_class_1       = riic_match_tl(desc_match.group(1), "class")
+                        match_class_2       = riic_match_tl(desc_match.group(2), "class")
                         match_spd           = desc_match.group(3)
                         return f'When this Operator is assigned to be the Trainer in the Training Room, <@cc.kw>{match_class_1}</> and <@cc.kw>{match_class_2}</> Operators\' Specialization training speed <@cc.vup>{match_spd}</>'
+                    # train_spd_doubleProf3[100]
+                    re_train_spd_doubleProf3_100 = r'^进驻训练室协助位时，<@cc\.kw>([^<]*)<\/>与<@cc\.kw>([^<]*)<\/>干员的专精技能训练速度<@cc\.vup>([\+0-9%]*)<\/>，心情每小时消耗<@cc\.vdown>([\+\.0-9]*)<\/>$'
+                    if re.match(re_train_spd_doubleProf3_100, desc_sub):
+                        desc_match          = re.match(re_train_spd_doubleProf3_100, desc_sub)
+                        match_class_1       = riic_match_tl(desc_match.group(1), "class")
+                        match_class_2       = riic_match_tl(desc_match.group(2), "class")
+                        match_spd           = desc_match.group(3)
+                        match_morale        = desc_match.group(4)
+                        return f'When this Operator is assigned to be the Trainer in the Training Room, <@cc.kw>{match_class_1}</> and <@cc.kw>{match_class_2}</> Operators\' Specialization training speed <@cc.vup>{match_spd}</>, Morale consumed per hour <@cc.vdown>{match_morale}</>'
+                    
                     # Train Class Specialize
                     re_train_spd_profession2 = r'^进驻训练室协助位时，<@cc\.kw>([^<]*)<\/>干员的专精技能训练速度<@cc\.vup>([\+0-9%]*)<\/>，如果本次训练专精技能至<@cc\.vup>(\d)<\/>级，则训练速度额外<@cc\.vup>([\+0-9%]*)<\/>$'
                     if re.match(re_train_spd_profession2, desc_sub):
                         desc_match          = re.match(re_train_spd_profession2, desc_sub)
-                        match_class         = class_parse[desc_match.group(1)]
+                        match_class         = riic_match_tl(desc_match.group(1), "class")
                         match_speed_1       = desc_match.group(2)
                         match_spec          = desc_match.group(3)
                         match_speed_2       = desc_match.group(4)
@@ -488,6 +508,17 @@ def riic_tl_json():
                         match_faction_name  = riic_match_tl(match_faction_skill)
                         match_morale_2      = desc_match.group(3)
                         return f'When this Operator is assigned to a Dormitory, restores <@cc.vup>{match_morale_1}</> Morale per hour to all other Operators assigned to that Dormitory whose Morale is not full (Only the strongest effect of this type takes place); if the target is a <${match_faction_skill}><@cc.kw>{match_faction_name}</></> Operator, further increases Morale restored by <@cc.vup>{match_morale_2}</>'
+                    # dorm_rec_single&tag[000]
+                    re_dorm_rec_single__tag = r'^进驻宿舍时，使该宿舍内除自身以外心情未满的某个干员每小时恢复<@cc\.vup>([\+\.0-9]*)<\/>（同种效果取最高），如果目标是<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>成员和<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>，则恢复效果额外<@cc\.vup>([\+\.0-9]*)<\/>$'
+                    if re.match(re_dorm_rec_single__tag, desc_sub):
+                        desc_match          = re.match(re_dorm_rec_single__tag, desc_sub)
+                        match_morale_1      = desc_match.group(1)
+                        match_faction_skill_1 = desc_match.group(2)
+                        match_faction_name_1  = riic_match_tl(match_faction_skill_1)
+                        match_faction_skill_2 = desc_match.group(3)
+                        match_faction_name_2  = riic_match_tl(match_faction_skill_2)
+                        match_morale_2      = desc_match.group(4)
+                        return f'When this Operator is assigned to a Dormitory, restores <@cc.vup>{match_morale_1}</> Morale per hour to another Operator assigned to that Dormitory whose Morale is not full (Only the strongest effect of this type takes place); if the target is a member of <${match_faction_skill_1}><@cc.kw>{match_faction_name_1}</></> or <${match_faction_skill_2}><@cc.kw>{match_faction_name_2}</></>, further increases Morale restored by <@cc.vup>{match_morale_2}</>'
                     # Dorm all morale by faction
                     re_dorm_rec_all_group = r'^进驻宿舍时，基建内（不包含副手及活动室使用者）每名<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>干员为该宿舍内所有干员心情每小时恢复速度<@cc\.vup>([\+\.0-9]*)<\/>（最多生效<@cc\.kw>([0-9]*)<\/>名，且同种效果取最高）$'
                     if re.match(re_dorm_rec_all_group, desc_sub):
@@ -542,14 +573,14 @@ def riic_tl_json():
                         match_op            = riic_match_tl(desc_match.group(2), "op")
                         return f'When this Operator is assigned to the Reception Room, increases Clue search speed by <@cc.vup>{match_spd}</>, and when assigned together with <@cc.kw>{match_op}</>, increases the likelihood of obtaining clues that are not on the Clue Board'
                     # meet_spd&cost
-                    re_meet_spd__cost = r'^进驻会客室时，线索搜集速度提升<@cc\.vup>([0-9%]*)<\/>，心情每小时消耗<@cc\.vdown>([\+0-9]*)</>$'
+                    re_meet_spd__cost = r'^进驻会客室时，线索搜集速度提升<@cc\.vup>([0-9%]*)<\/>，心情每小时消耗<@cc\.vdown>([\+0-9]*)<\/>$'
                     if re.match(re_meet_spd__cost, desc_sub):
                         desc_match          = re.match(re_meet_spd__cost, desc_sub)
                         match_spd           = desc_match.group(1)
                         match_morale        = desc_match.group(2)
                         return f'When this Operator is assigned to the Reception Room, increases Clue search speed by <@cc.vup>{match_spd}</>, and Morale consumed per hour by <@cc.vdown>{match_morale}</>'
                     # meet_spd&cost_char[000] // char_4231_clemnt
-                    re_meet_spd__cost_char = r'^与其他干员进驻会客室一起工作时，线索搜集速度提升<@cc\.vup>([0-9%]*)<\/>，心情每小时消耗<@cc\.vdown>([\+0-9]*)</>$'
+                    re_meet_spd__cost_char = r'^与其他干员进驻会客室一起工作时，线索搜集速度提升<@cc\.vup>([0-9%]*)<\/>，心情每小时消耗<@cc\.vdown>([\+0-9]*)<\/>$'
                     if re.match(re_meet_spd__cost_char, desc_sub):
                         desc_match          = re.match(re_meet_spd__cost_char, desc_sub)
                         match_spd           = desc_match.group(1)
@@ -572,6 +603,13 @@ def riic_tl_json():
                     re_meet_spd_notOwned_exchange = r'^进驻会客室时，处于线索交流时更容易获得线索板上尚未拥有的线索$'
                     if re.match(re_meet_spd_notOwned_exchange, desc_sub):
                         return f'When this Operator is assigned to the Reception Room, if in Clue Exchange, increases the likelihood of obtaining clues that are not on the Clue Board'
+                    # meet_spd_notOwned_P
+                    re_meet_spd_notOwned_P = r'^进驻会客室时，更容易获得线索板上尚未拥有的线索，若<@cc\.kw>([^<]*)<\/>进驻控制中枢，则线索搜集速度提升<@cc\.vup>([0-9%]*)<\/>$'
+                    if re.match(re_meet_spd_notOwned_P, desc_sub):
+                        desc_match          = re.match(re_meet_spd_notOwned_P, desc_sub)
+                        match_op            = riic_match_tl(desc_match.group(1), "op")
+                        match_spd           = desc_match.group(2)
+                        return f'When this Operator is assigned to the Reception Room, increases the likelihood of obtaining clues that are not on the Clue Board; if <@cc.kw>{match_op}</> is assigned to the Control Center, Clue search speed increases by <@cc.vup>{match_spd}</>'
                     # Speed faction
                     re_meet_spd_sami = r'^进驻会客室时，线索搜集速度提升<@cc\.vup>([\+0-9%]*)<\/>，与其他<\$(cc\.[^>]*)><@cc\.kw>[^>]*<\/><\/>进驻会客室一起工作时，线索搜集速度额外提升<@cc\.vup>([\+0-9%]*)<\/>(，自身心情每小时消耗<@cc\.vdown>([\+\-\.0-9]*)<\/>|)$'
                     if re.match(re_meet_spd_sami, desc_sub):
@@ -612,16 +650,17 @@ def riic_tl_json():
                     - default name
                     
                 **<@cc.kw>([^<]*)</>** - keyword
-                    - **item** -> for item name
+                    - **item** -> for item Name
                     - **branch** -> for Archetype subclass
-                    - **op** -> for operator name
-                    - **room** -> for RIIC room type
+                    - **class** -> for operator Class
+                    - **op** -> for operator Name
+                    - **room** -> for RIIC room Type
             '''
             # Base skill term (cc)
-            if re.match(r'^cc\.([\.\_A-Za-z0-9]*)$', desc):
+            if re.match(r'^cc\.([\.\_A-Za-z0-9]*)$', desc) or extra.lower() == "skill":
                 return json_term_effect["termDescriptionDict"][desc]["termName"] if desc in json_term_effect["termDescriptionDict"].keys() else desc.split(".")[-1].capitalize()
             else:
-                match extra:
+                match extra.lower():
                     case "item":
                         mat_tl = {
                                     "任意类材料"    : "any material",
@@ -643,6 +682,12 @@ def riic_tl_json():
                         return json_subclass["subclass"][subProfDict[desc]]["en"] or json_subclass["subclass"][subProfDict[desc]]["tl"]
                     case "char" | "op":
                         return [json_character[op_key]["appellation"] for op_key in json_character.keys() if desc == json_character[op_key]["name"]][0]
+                    case "class":
+                        class_tl = {
+                                        "先锋" : "Vanguard",    "近卫"  : "Guard",      "重装" : "Defender",    "狙击" : "Sniper",
+                                        "术师" : "Caster",      "医疗"  : "Medic",      "辅助" : "Supporter",   "特种" : "Specialist"
+                                    }
+                        return class_tl[desc]
                     case "room":
                         room_tl = {
                                     "控制中枢"  : "Control Center",
@@ -654,6 +699,7 @@ def riic_tl_json():
                                     "加工站"    : "Workshop",
                                     "办公室"    : "Office",
                                     "训练室"    : "Training Room",
+                                    "回收站"    : "回收站", # Yet Another Wave
                                     "会客室"    : "Reception Room",
                                     "电梯间"    : "Elevator",
                                     "走廊"      : "Corridor"

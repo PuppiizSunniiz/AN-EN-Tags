@@ -81,7 +81,7 @@ NEW_CHARS : list[str] = [
                             "Angelina the Mellow Wish", "Thumpy", "Jacinta", "Timeslot",                    # Till the Lands Become an Orange
                             "Makoto Yuki", "Aegis", "Yukari Takeba", "Koromaru",                            # Sur le lac lune vivante
                             "Clementia", "de Toledo", "Homebound",                                          # Yet Another Wave
-                            "Talulah", "Toska", "Territoriâ", "Olʹga", "Caleido", "Herdbells",              # Время, в пути
+                            "Talulah", "Toska", "Territoriâ", "Olʹga", "Caleido", "Herdbells",              # Время, в путь
                             "Rage Ironhide",                                                                # Stronghold Protocol: Reglament/Regulation
                         ] # "", 
 
