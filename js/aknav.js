@@ -27,6 +27,9 @@ $(document).ready(function(){
             href:"akhrchars.html",
             name:"Operator"
         },{
+            href:"akbirthday.html",
+            name:"Birthday"
+        },{
             href:"akenemy.html",
             name:"Enemy"
         },{
