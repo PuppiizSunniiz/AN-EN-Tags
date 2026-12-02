@@ -135,7 +135,7 @@
     var currskin
     var skinsuffix
     var currVoiceID
-    const VAlanglist = ["LINKAGE", "JP", "CN_MANDARIN", "CN_TOPOLECT", "EN", "KR", "FRE", "GER", "ITA", "RUS", "SPA"]
+    const VAlanglist = ["LINKAGE", "JP", "CN_MANDARIN", "EN", "KR", "CN_TOPOLECT", "FRE", "GER", "ITA", "RUS", "SPA"]
     var attempt = 0;
     var SpineVersion
     var spinewidgettoken
@@ -2164,7 +2164,7 @@
                 var tabContents = $(`
                 <div class='tab-pane container clickthrough ${i!=0 ? '' : 'active'}' id='skill${i}'>
                     <div class='small-container' style='margin-top: 50px;'>
-                        <p class='large-text'>Skill ${i+1}</p>
+                        <p class='large-text unselectable'>Skill ${i+1}</p>
                         <span class='custom-span skillname notclickthrough'><div>${skillname}</div></span>
                             <div class='topright'>
                                 <div style='margin-top:-10px;padding:10px'>
@@ -3586,7 +3586,7 @@
         var container = $("<div class='tab-pane container "+(i!=0 ? '' : 'active')+"' id='elite_"+i+"_tab'></div>");
 
         var stats = $("<div class='small-container clickthrough'>"
-                        +   "<p class='large-text'>Base</p>"
+                        +   "<p class='large-text unselectable'>Base</p>"
                         +   "<span class='custom-span'>Stats</span>"
                         +   "<div class='topright maxlevel'>"
                         +       "<span class='custom-span maxleveltext'>Max Level</span>"

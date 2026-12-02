@@ -54,7 +54,8 @@
             "bombarder",
             "hunter",
             "loopshooter",
-            "skybreaker"
+            "skybreaker",
+            "mechanizedrifleman"
         ],
         "TANK": [
             "protector",
@@ -454,6 +455,11 @@
         "dispatcher": {
             "name": "Dispatcher",
             "tl": "Dispatcher",
+            "en": ""
+        },
+        "mechanizedrifleman": {
+            "name": "Mechanizedrifleman",
+            "tl": "Mechanized Rifleman",
             "en": ""
         }
     }

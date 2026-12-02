@@ -1878,6 +1878,18 @@
             "desc": "进驻贸易站时，贸易站内除自身以外每名处于工作状态的干员<@cc.vup>+20%</>订单获取效率",
             "description": "When this Operator is assigned to a Trading Post, other Operators working in the Trading Post have <@cc.vup>+20%</> order acquisition efficiency"
         },
+        "trade_ord_spd&limit&bd[001]": {
+            "buffName": "去吧！卡尔顿",
+            "skillIcon": "bskill_tra_spd1",
+            "desc": "进驻贸易站时，订单获取效率<@cc.vup>+20%</>",
+            "description": "When this Operator is assigned to a Trading Post, order acquisition efficiency <@cc.vup>+20%</>"
+        },
+        "trade_ord_spd&limit&bd[002]": {
+            "buffName": "去吧！卡尔顿们",
+            "skillIcon": "bskill_tra_spd&limit_dream",
+            "desc": "进驻贸易站时，订单获取效率<@cc.vup>+25%</>，同时每有1层<$cc.bd_a1_a2><@cc.rem>梦境</></>，则订单获取效率额外<@cc.vup>+3%</>",
+            "description": "When this Operator is assigned to a Trading Post, order acquisition efficiency <@cc.vup>+25%</>; for every 1 <$cc.bd_a1_a2><@cc.kw>Dreamland</></>, order acquisition efficiency <@cc.vup>+3%</>"
+        },
         "trade_ord_spd&cost_P[000]": {
             "buffName": "Feud",
             "skillIcon": "bskill_tra_texas1",
@@ -3576,6 +3588,12 @@
             "desc": "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.15</>（同种效果取最高）",
             "description": "When this Operator is assigned to a Dormitory, restores <@cc.vup>+0.15</> Morale per hour to all Operators assigned to that Dormitory (Only the strongest effect of this type takes place)"
         },
+        "dorm_rec_all[015]": {
+            "buffName": "面面俱到",
+            "skillIcon": "bskill_dorm_all2",
+            "desc": "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.15</>（同种效果取最高）",
+            "description": "When this Operator is assigned to a Dormitory, restores <@cc.vup>+0.15</> Morale per hour to all Operators assigned to that Dormitory (Only the strongest effect of this type takes place)"
+        },
         "dorm_rec_all[020]": {
             "buffName": "General Z",
             "skillIcon": "bskill_dorm_all3",
@@ -3623,6 +3641,12 @@
             "skillIcon": "bskill_dorm_all2",
             "desc": "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.15</>（同种效果取最高）",
             "description": "When this Operator is assigned to a Dormitory, restores <@cc.vup>+0.15</> Morale per hour to all Operators assigned to that Dormitory (Only the strongest effect of this type takes place)"
+        },
+        "dorm_rec_all[031]": {
+            "buffName": "无微不至",
+            "skillIcon": "bskill_dorm_all3",
+            "desc": "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.2</>（同种效果取最高）",
+            "description": "When this Operator is assigned to a Dormitory, restores <@cc.vup>+0.2</> Morale per hour to all Operators assigned to that Dormitory (Only the strongest effect of this type takes place)"
         },
         "dorm_rec_all&unfull[001]": {
             "buffName": "Conversationalist",
@@ -3974,6 +3998,18 @@
         },
         "hire_spd_cost[230]": {
             "buffName": "Restless Rover β",
+            "skillIcon": "bskill_hire_skgoat4",
+            "desc": "进驻人力办公室时，人脉资源的联络速度<@cc.vup>+45%</>，心情每小时消耗<@cc.vdown>+1</>",
+            "description": "When this Operator is assigned to the HR Office, HR contacting speed <@cc.vup>+45%</> and Morale consumed per hour <@cc.vdown>+1</>"
+        },
+        "hire_spd_cost[240]": {
+            "buffName": "社会化训练·α",
+            "skillIcon": "bskill_hire_skgoat3",
+            "desc": "进驻人力办公室时，人脉资源的联络速度<@cc.vup>+30%</>，心情每小时消耗<@cc.vdown>+1</>",
+            "description": "When this Operator is assigned to the HR Office, HR contacting speed <@cc.vup>+30%</> and Morale consumed per hour <@cc.vdown>+1</>"
+        },
+        "hire_spd_cost[250]": {
+            "buffName": "社会化训练·β",
             "skillIcon": "bskill_hire_skgoat4",
             "desc": "进驻人力办公室时，人脉资源的联络速度<@cc.vup>+45%</>，心情每小时消耗<@cc.vdown>+1</>",
             "description": "When this Operator is assigned to the HR Office, HR contacting speed <@cc.vup>+45%</> and Morale consumed per hour <@cc.vdown>+1</>"
@@ -4568,6 +4604,12 @@
         },
         "meet_spd_notOwned[004]": {
             "buffName": "资深信使",
+            "skillIcon": "bskill_meet_spdNotOwned1",
+            "desc": "进驻会客室时，更容易获得线索板上尚未拥有的线索",
+            "description": "When this Operator is assigned to the Reception Room, increases the likelihood of obtaining clues that are not on the Clue Board."
+        },
+        "meet_spd_notOwned[005]": {
+            "buffName": "茶会邀约",
             "skillIcon": "bskill_meet_spdNotOwned1",
             "desc": "进驻会客室时，更容易获得线索板上尚未拥有的线索",
             "description": "When this Operator is assigned to the Reception Room, increases the likelihood of obtaining clues that are not on the Clue Board."
@@ -16416,6 +16458,89 @@
                         },
                         {
                             "buffId": "recycle_spd&cost[011]",
+                            "cond": {
+                                "phase": "PHASE_2",
+                                "level": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "buffData": []
+                }
+            ]
+        },
+        "char_4152_morphs": {
+            "buffChar": [
+                {
+                    "buffData": [
+                        {
+                            "buffId": "trade_ord_spd&limit&bd[001]",
+                            "cond": {
+                                "phase": "PHASE_0",
+                                "level": 1
+                            }
+                        },
+                        {
+                            "buffId": "trade_ord_spd&limit&bd[002]",
+                            "cond": {
+                                "phase": "PHASE_2",
+                                "level": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "buffData": []
+                }
+            ]
+        },
+        "char_4240_roland": {
+            "buffChar": [
+                {
+                    "buffData": [
+                        {
+                            "buffId": "dorm_rec_all[015]",
+                            "cond": {
+                                "phase": "PHASE_0",
+                                "level": 1
+                            }
+                        },
+                        {
+                            "buffId": "dorm_rec_all[031]",
+                            "cond": {
+                                "phase": "PHASE_2",
+                                "level": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "buffData": [
+                        {
+                            "buffId": "meet_spd_notOwned[005]",
+                            "cond": {
+                                "phase": "PHASE_2",
+                                "level": 1
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "char_4241_renatu": {
+            "buffChar": [
+                {
+                    "buffData": [
+                        {
+                            "buffId": "hire_spd_cost[240]",
+                            "cond": {
+                                "phase": "PHASE_0",
+                                "level": 1
+                            }
+                        },
+                        {
+                            "buffId": "hire_spd_cost[250]",
                             "cond": {
                                 "phase": "PHASE_2",
                                 "level": 1

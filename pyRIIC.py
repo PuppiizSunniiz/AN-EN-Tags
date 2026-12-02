@@ -349,8 +349,18 @@ def riic_tl_json():
                         desc_match          = re.match(re_trade_ord_spd_share, desc_sub)
                         match_spd           = desc_match.group(1)
                         return f'When this Operator is assigned to a Trading Post, other Operators working in the Trading Post have <@cc.vup>{match_spd}</> order acquisition efficiency'
+                    # trade_ord_spd&limit&bd[002]
+                    re_trade_ord_spd__limit__bd = r'^进驻贸易站时，订单获取效率<@cc\.vup>([+0-9%]*)<\/>，同时每有([0-9]*)层<\$(cc\.[^>]*)><@cc\.rem>[^<]*<\/><\/>，则订单获取效率额外<@cc\.vup>([+0-9%]*)<\/>$'
+                    if re.match(re_trade_ord_spd__limit__bd, desc_sub):
+                        desc_match          = re.match(re_trade_ord_spd__limit__bd, desc_sub)
+                        match_eff           = desc_match.group(1)
+                        match_every         = desc_match.group(2)
+                        match_faction_skill = desc_match.group(3)
+                        match_faction_name  = riic_match_tl(match_faction_skill)
+                        match_eff_add       = desc_match.group(4)
+                        return f'When this Operator is assigned to a Trading Post, order acquisition efficiency <@cc.vup>{match_eff}</>; for every {match_every} <${match_faction_skill}><@cc.kw>{match_faction_name}</></>, order acquisition efficiency <@cc.vup>{match_eff_add}</>'
                     # trade_ord_spd&limit_tag[000]
-                    re_trade_ord_spd__limit_tag = r'^进驻贸易站时，订单上限<@cc\.vup>([\+0-9]*)<\/>，且每有一个<\$(cc\.[^>]*)><@cc\.kw>[^<]*<\/><\/>干员进驻贸易站，订单获取效率<@cc\.vup>([\+0-9%]*)<\/>$'
+                    re_trade_ord_spd__limit_tag = r'^进驻贸易站时，订单上限<@cc\.vup>([\+0-9]*)<\/>，且每有一个<\$(cc\.[^>]*)><@cc\.rem>[^<]*<\/><\/>干员进驻贸易站，订单获取效率<@cc\.vup>([\+0-9%]*)<\/>$'
                     if re.match(re_trade_ord_spd__limit_tag, desc_sub):
                         desc_match          = re.match(re_trade_ord_spd__limit_tag, desc_sub)
                         match_limit         = desc_match.group(1)

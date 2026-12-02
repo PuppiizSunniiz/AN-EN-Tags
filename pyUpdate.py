@@ -83,6 +83,7 @@ NEW_CHARS : list[str] = [
                             "Clementia", "de Toledo", "Homebound",                                          # Yet Another Wave
                             "Talulah", "Toska", "Territoriâ", "Olʹga", "Caleido", "Herdbells",              # Время, в путь
                             "Rage Ironhide",                                                                # Stronghold Protocol: Reglament/Regulation
+                            "Morpheus", "Roland", "Renature",                                               # Stars Don't Sleep
                         ] # "", 
 
 #["ItemID#1","ItemID#2", ...]
@@ -165,7 +166,7 @@ def get_new_akhr(new_char_id : str, new_char_name : str) -> dict[str, Any]:
                                     "gamemode"      :   "BASE"
             }
 
-def update_new_trait(mode : str, new_id : str, new_char_name : str, extra : str = "") -> dict[str, str] | None:
+def update_new_trait(mode : str, desc : str, new_id : str, new_char_name : str, extra : str = "") -> dict[str, str] | None:
     '''
     ### Mode
         "char", "token", "mod"
@@ -181,7 +182,7 @@ def update_new_trait(mode : str, new_id : str, new_char_name : str, extra : str 
     match mode:
         case "char":
             return  {
-                        "en"    : "",
+                        "en"    : desc,
                         "color" : "",
                         "note"  : f'new Ops "{extra}" Archetype trait',
                         "name"  : new_char_name,
@@ -189,7 +190,7 @@ def update_new_trait(mode : str, new_id : str, new_char_name : str, extra : str 
                     }
         case "token":
             return  {
-                        "en"    : "",
+                        "en"    : desc,
                         "color" : "",
                         "note"  : f'{new_char_name} \'s Token ({json_char[extra]["appellation"]})',
                         "name"  : json_char[extra]["appellation"],
@@ -197,7 +198,7 @@ def update_new_trait(mode : str, new_id : str, new_char_name : str, extra : str 
                     }
         case "mod" :
             return  {
-                        "en"    : "",
+                        "en"    : desc,
                         "color" : "",
                         "note"  : f'new mods {extra.upper()}',
                         "name"  : new_char_name,
@@ -213,12 +214,13 @@ def update_char_TraitSkillTalent(new_char_name : str) :
     if new_char_id not in [char["id"] for char in json_akhr]:
         json_akhr.append(get_new_akhr(new_char_id, new_char_name))
     ## Trait
-    if not json_char[new_char_id]["description"]: 
+    trait_desc = json_char[new_char_id]["description"]
+    if not trait_desc: 
         pass
-    elif json_char[new_char_id]["description"] not in json_trait["full"]:
-        json_trait["full"][json_char[new_char_id]["description"]] = update_new_trait("char", new_char_id, new_char_name, json_char[new_char_id]["subProfessionId"])
+    elif trait_desc not in json_trait["full"]:
+        json_trait["full"][trait_desc] = update_new_trait("char", trait_desc, new_char_id, new_char_name, json_char[new_char_id]["subProfessionId"])
     elif new_char_id in json_charEN:
-        json_trait["full"][json_char[new_char_id]["description"]].update({"en" : json_charEN[new_char_id]["description"]})
+        json_trait["full"][trait_desc].update({"en" : json_charEN[new_char_id]["description"]})
     ## Talent
     if new_char_id not in json_talentTL:
         talent_tl[new_char_id] = [
@@ -248,12 +250,13 @@ def update_char_TraitSkillTalent(new_char_name : str) :
     
 def update_tok_TraitSkillTalent(new_token_key, new_char_id, ):
     #### Token trait
-    if new_token_key not in json_char or not json_char[new_token_key]["description"]: 
+    trait_desc = json_char[new_token_key]["description"]
+    if new_token_key not in json_char or not trait_desc: 
         pass
-    elif json_char[new_token_key]["description"] not in json_trait["full"]:
-        json_trait["full"][json_char[new_token_key]["description"]] = update_new_trait("token", new_char_id, new_char_name, new_token_key)
+    elif trait_desc not in json_trait["full"]:
+        json_trait["full"][trait_desc] = update_new_trait("token", trait_desc, new_char_id, new_char_name, new_token_key)
     elif new_token_key in json_charEN:
-        json_trait["full"][json_char[new_token_key]["description"]].update({"en" : json_charEN[new_token_key]["description"]})
+        json_trait["full"][trait_desc].update({"en" : json_charEN[new_token_key]["description"]})
     #### Token talent
     if new_token_key not in json_talentTL and json_char[new_token_key]["talents"]:
         talent_tl[new_token_key] = [
@@ -482,9 +485,10 @@ for new_mod_list in NEW_MODS:
         new_mod_id = new_mod_list[1]
         mod_trait_candidate = json_mod_battle[new_mod_id]["phases"][0]["parts"][0]["overrideTraitDataBundle"]["candidates"][0]
         for mod_desc_type in ["additionalDescription", "overrideDescripton"]:
-            if not mod_trait_candidate[mod_desc_type]: continue
-            if mod_trait_candidate[mod_desc_type] not in json_trait["full"]:
-                json_trait["full"][mod_trait_candidate[mod_desc_type]] = update_new_trait("mod", new_mod_id, new_mod_list[0], json_mod_table["equipDict"][new_mod_id]["typeIcon"])
+            trait_desc = mod_trait_candidate[mod_desc_type]
+            if not trait_desc: continue
+            if trait_desc not in json_trait["full"]:
+                json_trait["full"][trait_desc] = update_new_trait("mod", trait_desc, new_mod_id, new_mod_list[0], json_mod_table["equipDict"][new_mod_id]["typeIcon"])
                 break
         temp_phase = []
         for phase in [1, 2]:

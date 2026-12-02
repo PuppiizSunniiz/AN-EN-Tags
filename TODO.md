@@ -50,11 +50,21 @@
 - Name
     Rage Ironhide
 
+### Stars Don't Sleep
+- Archetype Trait
+    - Roland (Mechanized Rifleman)
+- Mod Trait
+    - Thorns the Lodestar
+- Token Trait
+    - Morpheus 's Token (Kalton)
+    - Roland 's Token (Mary Ann)
+
 ### To Do
 - Chibi Start (Fixed base to canvas problem ex.char_494_vendla_game#10)
 - SilverAsh the Reignfrost SP DYN fix (long long sword/another canvas relate ?)
     - **Silver_L_Hand_Weapon**
 - Outfit collapsable toggle
+- openOPZOOMmodal() alignment
 - dropdown for AKHR type-in
 - handle Xiaohei cat
 - Token

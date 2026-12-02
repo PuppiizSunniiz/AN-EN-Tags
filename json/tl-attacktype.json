@@ -1328,6 +1328,34 @@
             "note": "new mods TAC-D",
             "name": "char_249_mlyss",
             "code": "uniequip_004_mlyss"
+        },
+        "能够阻挡一个敌人（阻挡数会根据堆叠数改变），攻击造成法术伤害": {
+            "en": "能够阻挡一个敌人（阻挡数会根据堆叠数改变），攻击造成法术伤害",
+            "color": "magic",
+            "note": "Morpheus 's Token (Kalton)",
+            "name": "Kalton",
+            "code": "token_10073_morphs_ghost"
+        },
+        "可以在自身周围部署<@ba.kw>射击机关</>，并转向<@ba.kw>射击机关</>以其攻击范围进行攻击": {
+            "en": "可以在自身周围部署<@ba.kw>射击机关</>，并转向<@ba.kw>射击机关</>以其攻击范围进行攻击",
+            "color": "extra",
+            "note": "new Ops \"mechanizedrifleman\" Archetype trait",
+            "name": "Roland",
+            "code": "char_4240_roland"
+        },
+        "仅可以部署在罗兰周围4格地面": {
+            "en": "仅可以部署在罗兰周围4格地面",
+            "color": "common",
+            "note": "Roland 's Token (Mary Ann)",
+            "name": "Mary Ann",
+            "code": "token_10072_roland_rabbtr"
+        },
+        "每次投掷炼金单元的瞬间，攻击力提升至<@ba.kw>115%</>": {
+            "en": "每次投掷炼金单元的瞬间，攻击力提升至<@ba.kw>115%</>",
+            "color": "common",
+            "note": "new mods ALC-Y",
+            "name": "char_1039_thorn2",
+            "code": "uniequip_003_thorn2"
         }
     },
     "parts": [

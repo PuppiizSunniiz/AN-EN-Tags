@@ -5408,6 +5408,78 @@
             "name": "Assault",
             "Event": "weekly_4"
         },
+        "act56side_tr01": {
+            "stageId": "act56side_tr01",
+            "levelId": "Activities/act56side/level_act56side_tr01",
+            "zoneId": "act56side_zone1",
+            "code": "DS-TR-1",
+            "name": "幻想集",
+            "Event": "act56side"
+        },
+        "act56side_01": {
+            "stageId": "act56side_01",
+            "levelId": "Activities/act56side/level_act56side_01",
+            "zoneId": "act56side_zone1",
+            "code": "DS-1",
+            "name": "小仙女",
+            "Event": "act56side"
+        },
+        "act56side_02": {
+            "stageId": "act56side_02",
+            "levelId": "Activities/act56side/level_act56side_02",
+            "zoneId": "act56side_zone1",
+            "code": "DS-2",
+            "name": "藏宝屋",
+            "Event": "act56side"
+        },
+        "act56side_03": {
+            "stageId": "act56side_03",
+            "levelId": "Activities/act56side/level_act56side_03",
+            "zoneId": "act56side_zone1",
+            "code": "DS-3",
+            "name": "兔子洞",
+            "Event": "act56side"
+        },
+        "act56side_04": {
+            "stageId": "act56side_04",
+            "levelId": "Activities/act56side/level_act56side_04",
+            "zoneId": "act56side_zone1",
+            "code": "DS-4",
+            "name": "忘忧乡",
+            "Event": "act56side"
+        },
+        "act56side_05": {
+            "stageId": "act56side_05",
+            "levelId": "Activities/act56side/level_act56side_05",
+            "zoneId": "act56side_zone1",
+            "code": "DS-5",
+            "name": "告别日",
+            "Event": "act56side"
+        },
+        "act56side_06": {
+            "stageId": "act56side_06",
+            "levelId": "Activities/act56side/level_act56side_06",
+            "zoneId": "act56side_zone1",
+            "code": "DS-6",
+            "name": "旧回忆",
+            "Event": "act56side"
+        },
+        "act56side_07": {
+            "stageId": "act56side_07",
+            "levelId": "Activities/act56side/level_act56side_07",
+            "zoneId": "act56side_zone1",
+            "code": "DS-7",
+            "name": "冒险记",
+            "Event": "act56side"
+        },
+        "act56side_08": {
+            "stageId": "act56side_08",
+            "levelId": "Activities/act56side/level_act56side_08",
+            "zoneId": "act56side_zone1",
+            "code": "DS-8",
+            "name": "奇妙夜",
+            "Event": "act56side"
+        },
         "act55side_tr01": {
             "stageId": "act55side_tr01",
             "levelId": "Activities/act55side/level_act55side_tr01",
@@ -34980,6 +35052,17 @@
             "pro_d_1",
             "pro_d_2"
         ],
+        "act56side_zone1": [
+            "act56side_tr01",
+            "act56side_01",
+            "act56side_02",
+            "act56side_03",
+            "act56side_04",
+            "act56side_05",
+            "act56side_06",
+            "act56side_07",
+            "act56side_08"
+        ],
         "act55side_zone1": [
             "act55side_tr01",
             "act55side_01",
@@ -39655,6 +39738,9 @@
         ],
         "weekly_4": [
             "weekly_4"
+        ],
+        "act56side": [
+            "act56side_zone1"
         ],
         "act55side": [
             "act55side_zone1",
@@ -69445,6 +69531,140 @@
                         "RA#2_monthly_1",
                         "RA#2_monthly_1",
                         "RA#2_monthly_1"
+                    ]
+                }
+            }
+        },
+        "enemy_10252_dctmcn": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_tr01",
+                        "act56side_01",
+                        "act56side_02",
+                        "act56side_03",
+                        "act56side_04",
+                        "act56side_05",
+                        "act56side_06",
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10244_dctdog": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_tr01",
+                        "act56side_01",
+                        "act56side_02",
+                        "act56side_03",
+                        "act56side_04",
+                        "act56side_05",
+                        "act56side_06",
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10243_dctppr": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_01",
+                        "act56side_02",
+                        "act56side_06",
+                        "act56side_07"
+                    ]
+                }
+            }
+        },
+        "enemy_10245_dcttur": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_02",
+                        "act56side_03",
+                        "act56side_04",
+                        "act56side_05",
+                        "act56side_06",
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10246_dcttus": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_02",
+                        "act56side_03",
+                        "act56side_04",
+                        "act56side_05",
+                        "act56side_06",
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10247_dctles": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_03",
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10249_dctthf": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_04",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_10248_dctapm": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_05"
+                    ]
+                }
+            }
+        },
+        "enemy_10250_dctmst": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_06"
+                    ]
+                }
+            }
+        },
+        "enemy_10251_dctpmg": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_07",
+                        "act56side_08"
+                    ]
+                }
+            }
+        },
+        "enemy_1599_dctwch": {
+            "sidestory": {
+                "act56side": {
+                    "act56side_zone1": [
+                        "act56side_08"
                     ]
                 }
             }
@@ -131900,11 +132120,6 @@
                         "lt_10_03"
                     ]
                 },
-                "tower_n_12": {
-                    "tower_n_12": [
-                        "lt_12_03"
-                    ]
-                },
                 "tower_n_01": {
                     "tower_n_01": [
                         "lt_01_04"
@@ -131949,11 +132164,6 @@
                         "lt_10_03"
                     ]
                 },
-                "tower_n_12": {
-                    "tower_n_12": [
-                        "lt_12_03"
-                    ]
-                },
                 "tower_n_01": {
                     "tower_n_01": [
                         "lt_01_04"
@@ -131993,11 +132203,6 @@
                 "tower_n_10": {
                     "tower_n_10": [
                         "lt_10_03"
-                    ]
-                },
-                "tower_n_12": {
-                    "tower_n_12": [
-                        "lt_12_03"
                     ]
                 },
                 "tower_n_01": {

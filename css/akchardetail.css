@@ -2149,7 +2149,7 @@ button[id^='class-change-']:hover #class-icon{
 }
 
 /* to stop the popup from overflowing when chrome header on mobile is not collapsed */
-.modal-dialog, .modal-content {
+.modal-dialog, .modal-content:not(#opstory-modal) {
     max-height: 100dvh;
 }
 
@@ -2281,7 +2281,7 @@ button[id^='class-change-']:hover #class-icon{
         left:-50px;
         bottom:-120px;
         padding-bottom: 2px;
-        border-bottom: 120px solid rgb(52, 52, 52);
+        border-bottom: 140px solid rgb(52, 52, 52);
     }
     .addinfo-nav {
         bottom:0px
