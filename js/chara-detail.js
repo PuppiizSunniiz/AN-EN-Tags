@@ -4242,12 +4242,12 @@
                     }
             });
         }
-        if(db.charastoryTL[opdataFull.id]&&db.charastoryTL[opdataFull.id]["credit"]) $("#opstorycredits").html(`<div class="btn-infoleft">Trust Translation</div><div class="btn-inforight">${db.charastoryTL[opdataFull.id]["credit"]}</div>`)
-        else $("#opstorycredits").html(``)
+        //if(db.charastoryTL[opdataFull.id]&&db.charastoryTL[opdataFull.id]["credit"]) $("#opstorycredits").html(`<div class="btn-infoleft">Trust Translation</div><div class="btn-inforight">${db.charastoryTL[opdataFull.id]["credit"]}</div>`)
+        //else $("#opstorycredits").html(``)
 
-        if(isEN){
-            $('#opstorycredits').html(`<div class="btn-infoleft">Trust Translation</div><div class="btn-inforight">Official EN Arknights</div>`)
-        }
+        //if(isEN){
+        //    $('#opstorycredits').html(`<div class="btn-infoleft">Trust Translation</div><div class="btn-inforight">Official EN Arknights</div>`)
+        //}
         $("#opstorycontent").html(`<div class="row storyrow">${textTL.join("")}</div>`)
         // console.log(textTL)
         //console.log(puretext.join("\n"))

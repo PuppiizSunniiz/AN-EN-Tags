@@ -226,11 +226,15 @@
                         <span style="background-color: darkblue; font-weight: bold; padding: 5px; border-radius: 2px;">Non-exclusive</span>
                     </span> -->
                 </div>
+                <!-- Modal footer -->
+                <div class="modal-footer" style="border-top: 1px solid #2f2f2f">
+                    <button type="button" class="btn btn-danger right-close-btn" data-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div> <!-- class='modal' -->
     <div class="modal fade" id="opzoom" style="overflow-x: hidden;overflow-y: hidden;">
-        <div class="modal-dialog modal-dialog-centered modal-lg" >
+        <div id="modal-opzoom" class="modal-dialog modal-dialog-centered modal-lg" >
             <div class="modal-content" style="background:#444">
         
             <!-- Modal Header -->
@@ -253,14 +257,14 @@
                 <input type='range' class='statlevelInput' value='100' min='50' max='1000' id='charazoomslider' oninput="Zoomchara(this)" style='margin-top:15px;width:80%;'></input>
                 <input class="form-control" id="charazoominput" onchange="Zoomchara(this)" style="line-height:1.1;width:60px;padding:2px;margin:9.5px 2px;text-align: center;background:#999;color:#222;border:none" type="text" value="100">
                 <div id="charazoom-button"></div>
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger right-close-btn" data-dismiss="modal">Close</button>
             </div>
             </div>
         </div>
     </div>
     <div class="modal fade" id="opstory">
         <div class="modal-dialog modal-dialog-centered modal-lg" >
-            <div id="opstory-modal" class="modal-content" style="background:#444">
+            <div class="modal-content" style="background:#444">
         
             <!-- Modal Header -->
             <!-- <div class="modal-header">
@@ -269,7 +273,7 @@
             </div> -->
         
             <!-- Modal body -->
-            <div class="modal-body">
+            <div class="modal-body" style="height: 80vh;overflow-x: hidden;" >
                 <button type="button" class="close" data-dismiss="modal" style="position:absolute;top:5px;right: 15px;color:#fff">&times;</button>
                 <div class="story-content" id="opstorycontent">
 
@@ -280,7 +284,7 @@
             <div class="modal-footer" style="border-top: 1px solid #2f2f2f">
                 <!-- <div id="charazoom-button"></div> -->
                 <div id="opstorycredits"  style="width:100%;color:#fff"></div>
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger right-close-btn" data-dismiss="modal">Close</button>
             </div>
         
             </div>
@@ -297,7 +301,7 @@
             </div> -->
         
             <!-- Modal body -->
-            <div class="modal-body">
+            <div class="modal-body" style="height: 80vh;overflow-x: hidden;" >
                 <button type="button" class="close" data-dismiss="modal" style="position:absolute;top:5px;right: 15px;color:#fff">&times;</button>
                 <div class="story-content" id="opmodulestorycontent" style="background: #333">
 
@@ -308,7 +312,7 @@
             <div class="modal-footer" style="border-top: 1px solid #2f2f2f">
                 <!-- <div id="charazoom-button"></div> -->
                 <div id="opmodulestorycredits"  style="width:100%;color:#fff"></div>
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger right-close-btn" data-dismiss="modal">Close</button>
             </div>
         
             </div>
@@ -325,7 +329,7 @@
             </div> -->
         
             <!-- Modal body -->
-            <div class="modal-body" style="height: 90vh;overflow-x: hidden;" >
+            <div class="modal-body" style="height: 80vh;overflow-x: hidden;" >
                 <button type="button" class="close" data-dismiss="modal" style="position:absolute;top:5px;right: 15px;color:#fff">&times;</button>
                 <div class="story-content" id="opaudiocontent">
 
@@ -337,7 +341,7 @@
         
             <!-- Modal footer -->
             <div class="modal-footer" style="border-top: 1px solid #2f2f2f">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger right-close-btn" data-dismiss="modal">Close</button>
             </div>
         
             </div>
@@ -354,7 +358,7 @@
             </div> -->
         
             <!-- Modal body -->
-            <div class="modal-body" style="height: 90vh;overflow-x: hidden;">
+            <div class="modal-body" style="height: 80vh;overflow-x: hidden;">
                 <button type="button" class="close" data-dismiss="modal" style="position:absolute;top:5px;right: 15px;color:#fff">&times;</button>
                 <div class="story-content" id="opsfxcontent">
 

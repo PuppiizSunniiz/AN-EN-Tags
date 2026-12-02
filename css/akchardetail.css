@@ -2149,19 +2149,24 @@ button[id^='class-change-']:hover #class-icon{
 }
 
 /* to stop the popup from overflowing when chrome header on mobile is not collapsed */
-.modal-dialog, .modal-content:not(#opstory-modal) {
+.modal-dialog, .modal-content{
     max-height: 100dvh;
 }
 
-@media (max-width: 400px) {
-    audio {
-        width : 245px;
+@media (min-width: 576px) {
+    #modal-opzoom{
+        margin: 0.5rem auto;
     }
 }
 
-@media (max-width: 600px) {
-    .modal-footer{
-        justify-content: center;
+@media (max-width: 576px){
+    .right-close-btn{
+        margin-right: 30px;
+    }
+}
+@media (max-width: 400px) {
+    audio {
+        width : 245px;
     }
 }
 
