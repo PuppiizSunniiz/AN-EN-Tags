@@ -1,12 +1,4 @@
 # Fix TL (Official EN) waiting room
-### Bolívar Diagnosed
-- Archetype
-    - supportiveranger
-- Trait
-    - supportiveranger
-- Mod Trait
-    - Reed The Flame Shadow inc-y
-
 ### IS#7: The Black Flow of the Drowning Seekers
 - Mod Trait
     - Mechanist so-a

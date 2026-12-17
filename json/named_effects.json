@@ -108,7 +108,7 @@
         "ba.dt.element": {
             "termId": "ba.dt.element",
             "termName": "Elemental Injury",
-            "description": "Includes <$ba.dt.neural>Nervous Impairment</>, <$ba.dt.erosion>Corrosion</>, <$ba.dt.burning>Burn</>, and <$ba.dt.apoptosis>Necrosis</>"
+            "description": "Includes <$ba.dt.neural>Nervous Impairment</>, <$ba.dt.erosion>Corrosion</>, <$ba.dt.burning>Burn</>, <$ba.dt.apoptosis>Necrosis</>, and <$ba.dt.rampage>Mania</>"
         },
         "ba.overdrive": {
             "termId": "ba.overdrive",
@@ -608,7 +608,7 @@
         "cc.g.elite": {
             "termId": "cc.g.elite",
             "termName": "Elite Operator",
-            "description": "Includes the following Operators:\nRosmontis, Blaze, Logos, Blaze the Igniting Spark, Raidian, Mantra"
+            "description": "Includes the following Operators:\nRosmontis, Blaze, Logos, Blaze the Igniting Spark, Raidian, Mantra, Mechanist"
         },
         "ba.permanentatk": {
             "termId": "ba.permanentatk",
@@ -707,12 +707,12 @@
         },
         "ba.triggereffect": {
             "termId": "ba.triggereffect",
-            "termName": "触发型效果",
-            "description": "施加于敌方/友方单位的一次性减益/增益效果, 该效果仅在满足特定条件时触发"
+            "termName": "Trigger Effect",
+            "description": "Places a one-time debuff/buff effect on enemy/allied units; said effect only triggers under specific conditions"
         },
         "ba.dt.rampage": {
             "termId": "ba.dt.rampage",
-            "termName": "狂躁损伤",
+            "termName": "Mania",
             "description": "狂躁损伤累计至1000时, 15秒内攻击速度+50, 但每秒受到100点真实伤害 (每次攻击时提升50, 最多600)"
         },
         "ba.groundbind": {
@@ -737,7 +737,7 @@
         },
         "ba.dt.rampage2": {
             "termId": "ba.dt.rampage2",
-            "termName": "狂躁损伤·我方",
+            "termName": "Mania - Ally",
             "description": "累计满时爆发 (普通, 精英敌人1000点, 领袖2000点累计值) , 敌人攻击速度+20, 但每秒受到逐渐提升的元素伤害 (最多2110) . 15秒冷却"
         },
         "ba.nightmare": {

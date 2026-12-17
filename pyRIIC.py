@@ -486,6 +486,15 @@ def riic_tl_json():
                         match_spec          = desc_match.group(3)
                         match_speed_2       = desc_match.group(4)
                         return f'When this Operator is assigned to be the Trainer in the Training Room, increases the Specialization training speed of <@cc.kw>{match_class}</> Operators by <@cc.vup>{match_speed_1}</>, and further increases this speed by <@cc.vup>{match_speed_2}</> if training the skill to Specialization Level <@cc.vup>{match_spec}</>'
+                    # train_spd&profession3[191]
+                    re_train_spd__profession3 = r'^进驻训练室协助位时，<@cc\.kw>([^<]*)<\/>干员的专精技能训练速度<@cc\.vup>([\+0-9%]*)<\/>，如果训练位干员分支为<@cc\.kw>([^<]*)<\/>，则训练速度额外<@cc\.vup>([\+0-9%]*)<\/>$'
+                    if re.match(re_train_spd__profession3, desc_sub):
+                        desc_match          = re.match(re_train_spd__profession3, desc_sub)
+                        match_class         = riic_match_tl(desc_match.group(1), "class")
+                        match_speed_1       = desc_match.group(2)
+                        match_branch        = riic_match_tl(desc_match.group(3), "branch")
+                        match_speed_2       = desc_match.group(4)
+                        return f'When this Operator is assigned to be the Trainer in the Training Room, <@cc.kw>{match_class}</> Operators\' Specialization training speed <@cc.vup>{match_speed_1}</>; if the trainee\'s Job Branch is <@cc.kw>{match_branch}</>, training speed will be further increased by <@cc.vup>{match_speed_2}</>'
                 case "dorm":
                     # Dorm morale by Empty Recruit slot
                     re_dorm_hireToRecAll = r'^进驻宿舍时，该宿舍内所有干员心情每小时恢复<@cc\.vup>([\+\-\.0-9]*)<\/>，同时每个招募位（不包含初始招募位）额外<@cc\.vup>([\+\-\.0-9]*)<\/>恢复效果（叠加后的最终值同种效果取最高）$'
